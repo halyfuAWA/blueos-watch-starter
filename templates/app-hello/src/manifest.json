@@ -1,0 +1,25 @@
+{
+  "appCategory": ["other"],
+  "config": {
+    "debug": true,
+    "designWidth": 466
+  },
+  "deviceTypeList": ["watch-round"],
+  "features": [
+    { "name": "system.router" },
+    { "name": "system.prompt" },
+    { "name": "system.vibrator" }
+  ],
+  "icon": "/assets/preview.png",
+  "minPlatformVersion": 1070,
+  "name": "Hello",
+  "package": "com.example.starter.hello",
+  "router": {
+    "entry": "pages/Home",
+    "pages": {
+      "pages/Home": { "component": "index" }
+    }
+  },
+  "versionCode": 1,
+  "versionName": "1.0.0"
+}

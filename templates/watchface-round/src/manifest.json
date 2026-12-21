@@ -1,0 +1,66 @@
+{
+  "appCategory": ["other"],
+  "config": {
+    "debug": true,
+    "designWidth": 466
+  },
+  "deviceTypeList": ["watch-round"],
+  "features": [
+    { "name": "system.watchface" },
+    { "name": "system.timer" },
+    { "name": "system.event" },
+    { "name": "system.rotation" },
+    { "name": "system.screen" },
+    { "name": "system.configuration" },
+    { "name": "system.battery" },
+    { "name": "system.property" },
+    { "name": "system.am" },
+    { "name": "system.storage" },
+    { "name": "system.device" },
+    { "name": "system.package" },
+    { "name": "system.router" },
+    { "name": "blueos.health.health" }
+  ],
+  "icon": "/assets/preview.png",
+  "minPlatformVersion": 1070,
+  "name": "Starter",
+  "package": "com.example.starter.watchface",
+  "permissions": [
+    { "name": "watch.permission.READ_HEALTH_DATA" }
+  ],
+  "router": {
+    "watchfaces": {
+      "watch900000101": {
+        "component": "index",
+        "features": [
+          { "name": "system.watchface" },
+          { "name": "system.timer" },
+          { "name": "system.event" },
+          { "name": "system.rotation" },
+          { "name": "system.screen" },
+          { "name": "system.configuration" },
+          { "name": "system.battery" },
+          { "name": "system.property" },
+          { "name": "system.am" },
+          { "name": "system.storage" },
+          { "name": "system.device" },
+          { "name": "system.package" },
+          { "name": "system.router" },
+          { "name": "blueos.health.health" }
+        ],
+        "hpw": 0,
+        "id": 900000101,
+        "name": "Starter",
+        "params": {
+          "aodHz": 1,
+          "hpw": 0,
+          "powerLevel": "1",
+          "previewImage": ["assets/preview.png"]
+        },
+        "previewImage": ["assets/preview.png"]
+      }
+    }
+  },
+  "versionCode": 1,
+  "versionName": "1.0.0"
+}

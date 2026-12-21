@@ -1,0 +1,151 @@
+<template>
+  <stack class="wrap">
+    <!-- normal screen -->
+    <stack class="face" show="{{screenStatus !== 'aod'}}">
+      <text class="time">{{hh}}:{{mm}}</text>
+      <text class="date">{{month}}月{{day}}日 {{weekday}}</text>
+      <text class="info">{{stepsText}} 步 · {{batteryText}} 电量</text>
+    </stack>
+    <!-- always-on display: time only -->
+    <stack class="face" show="{{screenStatus === 'aod'}}">
+      <text class="aod-time">{{hh}}:{{mm}}</text>
+    </stack>
+  </stack>
+</template>
+
+<style>
+  .wrap {
+    width: 466px;
+    height: 466px;
+    background-color: #000000;
+  }
+  .face {
+    width: 466px;
+    height: 466px;
+  }
+  /* Round screen: safe content height is ~340px, y=40 only 262px wide. */
+  .time {
+    position: absolute;
+    left: 0px;
+    top: 150px;
+    width: 466px;
+    height: 78px;
+    color: #ffffff;
+    font-size: 66px;
+    text-align: center;
+  }
+  .date {
+    position: absolute;
+    left: 83px;
+    top: 240px;
+    width: 300px;
+    height: 26px;
+    color: #aaaacc;
+    font-size: 20px;
+    text-align: center;
+  }
+  .info {
+    position: absolute;
+    left: 83px;
+    top: 282px;
+    width: 300px;
+    height: 24px;
+    color: #8899bb;
+    font-size: 18px;
+    text-align: center;
+  }
+  .aod-time {
+    position: absolute;
+    left: 0px;
+    top: 195px;
+    width: 466px;
+    height: 78px;
+    color: #999999;
+    font-size: 66px;
+    text-align: center;
+  }
+</style>
+
+<script>
+import event from '@system.event'
+import battery from '@system.battery'
+import health from '@blueos.health.health'
+
+export default {
+  data: {
+    screenStatus: 'on',
+    hh: '00',
+    mm: '00',
+    month: 1,
+    day: 1,
+    weekday: '',
+    stepsText: '--',
+    batteryText: '--',
+    _subs: []
+  },
+
+  onInit() {
+    this.refreshTime()
+    this.refreshBattery()
+    this.refreshSteps()
+    this.sub('usual.event.TIME_TICK', () => this.refreshTime())
+    this.sub('usual.event.DATE_CHANGED', () => this.refreshTime())
+    this.sub('usual.event.BATTERY_CHANGED', () => this.refreshBattery())
+    this.sub('usual.event.SCREEN_AOD', () => { this.screenStatus = 'aod' })
+    this.sub('usual.event.SCREEN_ON', () => { this.screenStatus = 'on'; this.refreshAll() })
+    this.sub('usual.event.SCREEN_OFF', () => { this.screenStatus = 'off' })
+  },
+  onShow() {
+    this.screenStatus = 'on'
+    this.refreshAll()
+  },
+  onDestroy() {
+    try { (this._subs || []).forEach((id) => event.unsubscribe({ id })) } catch (e) {}
+  },
+
+  sub(name, cb) {
+    try {
+      var id = event.subscribe({ eventName: name, callback: cb })
+      if (typeof id === 'number') this._subs.push(id)
+    } catch (e) {}
+  },
+
+  refreshAll() {
+    this.refreshTime()
+    this.refreshBattery()
+    this.refreshSteps()
+  },
+
+  refreshTime() {
+    var t = new Date()
+    var p2 = function (n) { return n < 10 ? '0' + n : '' + n }
+    this.hh = p2(t.getHours())
+    this.mm = p2(t.getMinutes())
+    this.month = t.getMonth() + 1
+    this.day = t.getDate()
+    this.weekday = ['周日', '周一', '周二', '周三', '周四', '周五', '周六'][t.getDay()]
+  },
+
+  refreshBattery() {
+    try {
+      var bs = battery.getStatusSync()
+      if (bs && bs.level != null) this.batteryText = Math.round(bs.level * 100) + '%'
+    } catch (e) {}
+  },
+
+  refreshSteps() {
+    try {
+      if (!health) return
+      var self = this
+      health.getTodayStatistic({
+        dataType: health.DATA_TYPES.STEP_COUNT,
+        statisticType: health.STATISTIC_TYPES.SUM,
+        success: function (d) {
+          if (d && d.value != null) self.stepsText = '' + Math.round(d.value)
+        },
+        fail: function () {}
+      })
+    } catch (e) {}
+  }
+}
+</script>

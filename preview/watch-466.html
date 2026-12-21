@@ -1,0 +1,66 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>BlueOS 466×466 round preview</title>
+<style>
+  html, body { margin: 0; background: #1b1b22; color: #ccc; font: 14px/1.5 system-ui, sans-serif; }
+  .bar { padding: 12px 16px; display: flex; gap: 16px; align-items: center; }
+  .bar input { width: 110px; }
+  .stage { padding: 24px; display: flex; gap: 32px; flex-wrap: wrap; }
+  /* The watch: 466×466 circle. Everything outside the circle is not visible on device. */
+  .watch {
+    width: 466px; height: 466px; border-radius: 50%;
+    background: #000; position: relative; overflow: hidden;
+    box-shadow: 0 0 0 6px #2a2a35, 0 12px 40px rgba(0,0,0,.5);
+  }
+  .guide { position: absolute; inset: 0; pointer-events: none; }
+  .guide .safe {
+    position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%);
+    width: 330px; height: 340px; border: 1px dashed rgba(255,120,120,.45); border-radius: 18px;
+  }
+  .guide .c { position: absolute; left: 50%; top: 50%; width: 1px; height: 100%; background: rgba(255,255,255,.08); }
+  .guide .h { position: absolute; top: 50%; left: 0; width: 100%; height: 1px; background: rgba(255,255,255,.08); }
+
+  /* --- face layout, same numbers as templates/watchface-round/src/watch900000101/index.ux --- */
+  .time { position: absolute; left: 0; top: 150px; width: 466px; text-align: center; color: #fff; font-size: 66px; line-height: 78px; }
+  .date { position: absolute; left: 83px; top: 240px; width: 300px; text-align: center; color: #aaaacc; font-size: 20px; line-height: 26px; }
+  .info { position: absolute; left: 83px; top: 282px; width: 300px; text-align: center; color: #8899bb; font-size: 18px; line-height: 24px; }
+  .note { max-width: 420px; }
+  code { background: #2a2a35; padding: 1px 5px; border-radius: 4px; }
+</style>
+
+<div class="bar">
+  <label>time <input id="t" value="12:34"></label>
+  <label>date <input id="d" value="12月21日 周一"></label>
+  <label>info <input id="i" value="3456 步 · 81% 电量"></label>
+  <label><input id="g" type="checkbox" checked> guides</label>
+</div>
+
+<div class="stage">
+  <div class="watch">
+    <div class="time" id="ot">12:34</div>
+    <div class="date" id="od">12月21日 周一</div>
+    <div class="info" id="oi">3456 步 · 81% 电量</div>
+    <div class="guide" id="guide">
+      <div class="c"></div><div class="h"></div>
+      <div class="safe"></div>
+    </div>
+  </div>
+
+  <div class="note">
+    <p><b>466×466 round safe area</b></p>
+    <p>The dashed box is 330×340 — the area that survives the bottom arc. At y=40 only ~262 px is visible across; at y=400, ~324 px.</p>
+    <p>Numbers here match <code>templates/watchface-round/src/watch900000101/index.ux</code>: time 66px at top 150, date 20px at top 240, info 18px at top 282.</p>
+    <p>Uncheck <b>guides</b> to see what the watch shows.</p>
+  </div>
+</div>
+
+<script>
+  const bind = (a, b) => {
+    const i = document.getElementById(a), o = document.getElementById(b);
+    i.addEventListener('input', () => { o.textContent = i.value });
+  };
+  bind('t', 'ot'); bind('d', 'od'); bind('i', 'oi');
+  document.getElementById('g').addEventListener('change', e => {
+    document.getElementById('guide').style.display = e.target.checked ? '' : 'none';
+  });
+</script>

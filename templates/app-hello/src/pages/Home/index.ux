@@ -1,0 +1,42 @@
+<template>
+  <stack class="wrap">
+    <text class="title">Hello BlueOS</text>
+    <text class="hint">轻点屏幕震动一下</text>
+  </stack>
+</template>
+
+<style>
+  .wrap {
+    width: 466px;
+    height: 466px;
+    background-color: #101018;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+  }
+  .title {
+    color: #ffffff;
+    font-size: 34px;
+    text-align: center;
+  }
+  .hint {
+    margin-top: 12px;
+    color: #8899bb;
+    font-size: 18px;
+    text-align: center;
+  }
+</style>
+
+<script>
+import prompt from '@system.prompt'
+import vibrator from '@system.vibrator'
+
+export default {
+  onInit() {},
+  onShow() {},
+  onClick() {
+    try { vibrator.vibrate({ mode: 'short' }) } catch (e) {}
+    try { prompt.showToast({ message: '咔嚓', duration: 1500 }) } catch (e) {}
+  }
+}
+</script>

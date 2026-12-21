@@ -1,0 +1,6 @@
+{
+  "name": "blueos-watchface-starter",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Minimal BlueOS watchface (round 466) — build with jax build"
+}

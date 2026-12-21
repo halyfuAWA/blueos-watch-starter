@@ -1,0 +1,6 @@
+{
+  "name": "blueos-app-starter",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Minimal BlueOS quick app (round 466)"
+}
