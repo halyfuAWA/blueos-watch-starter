@@ -8,7 +8,7 @@ BlueOS (蓝河) is vivo's watch OS. The official toolchain only ships inside the
 - two working templates — a round 466×466 **watch face** and a minimal **quick app** — that build to `.rpk` with one command
 - notes on the things that cost me days: manifest shape, round-screen safe area, the health API, sideloading
 
-Everything here was verified by building `.rpk` files with `blueos-pack 1.0.12-beta.13` (from BlueOS Studio 2.2.1) and sideloading onto an iQOO Watch 5 (466×466 round).
+The build path is verified end to end — both templates build to `.rpk` locally and in GitHub Actions, with `blueos-pack 1.0.12-beta.13` from BlueOS Studio 2.2.1. The manifest rules, health-API import path and round-screen numbers come from a face that has actually been sideloaded onto an iQOO Watch 5 (466×466 round); the two templates in this repo have not been installed on a watch yet. If something misbehaves on yours, that is a bug here — please open an issue.
 
 ## Quick start
 
@@ -21,7 +21,7 @@ tools/build.sh                  # builds both templates
 # → templates/watchface-round/dist/watch-round/debug/com.example.starter.watchface.debug.1.0.0.rpk
 ```
 
-Then sideload the `.rpk` from your phone with **OrbitV (蓝河助手)** → 本地安装. See [docs/04-sideload.md](docs/04-sideload.md).
+Then sideload the `.rpk` from your phone with **OrbitV (蓝河助手)** → 本地安装. See [docs/05-sideload.md](docs/05-sideload.md).
 
 Requires Node 18+ and `7z` (the script downloads a static `7zz` if you have none).
 

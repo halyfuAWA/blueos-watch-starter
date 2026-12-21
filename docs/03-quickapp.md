@@ -96,4 +96,4 @@ tools/build.sh app-hello
 # templates/app-hello/dist/watch-round/debug/com.example.starter.hello.debug.1.0.0.rpk
 ```
 
-Sideload the same way as a face ([04-sideload](04-sideload.md)) — OrbitV installs the `.rpk` and the watch puts it in the app list rather than the face list.
+Sideload the same way as a face ([05-sideload](05-sideload.md)) — OrbitV installs the `.rpk` and the watch puts it in the app list rather than the face list.
